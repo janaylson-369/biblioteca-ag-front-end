@@ -1,0 +1,258 @@
+.pagina {
+    display: flex;
+    min-height: 100vh;
+    background: #f8fafc;
+}
+
+.pular {
+    position: fixed;
+    z-index: 20;
+    top: 0.4rem;
+    left: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    transform: translateY(-150%);
+    border-radius: 0.35rem;
+    background: #fff;
+    color: #111827;
+}
+
+.pular:focus {
+    transform: translateY(0);
+}
+
+.lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: flex;
+    width: 17rem;
+    flex-direction: column;
+    padding: 1.3rem 0.9rem 1rem;
+    border-right: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+.marca {
+    padding: 0.4rem 0.5rem 1.3rem;
+    color: #172554;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.rotulo {
+    padding: 0.5rem;
+    color: #94a3b8;
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.navegacao {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.4rem;
+}
+
+.item,
+.itemAtivo,
+.itemLink {
+    display: grid;
+    width: 100%;
+    min-height: 2.7rem;
+    align-content: center;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: #475569;
+    font: inherit;
+    font-size: 0.8rem;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.item small {
+    margin-top: 0.2rem;
+    color: #64748b;
+    font-size: 0.62rem;
+}
+
+.item:hover,
+.itemLink:hover {
+    background: #f1f5f9;
+}
+
+.itemAtivo {
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+.item:focus-visible,
+.itemAtivo:focus-visible,
+.itemLink:focus-visible,
+.menuBtn:focus-visible {
+    outline: 3px solid rgba(29, 78, 216, 0.3);
+}
+
+.lateralRodape {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding: 1rem 0.5rem 0;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 0.7rem;
+}
+
+.lateralRodape p {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #172554;
+    font-weight: 700;
+}
+
+.lateralRodape a {
+    color: #1d4ed8;
+    font-weight: 700;
+}
+
+.corpo {
+    width: calc(100% - 17rem);
+    min-height: 100vh;
+    margin-left: 17rem;
+}
+
+.topo {
+    display: flex;
+    min-height: 4.25rem;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 0 1.7rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+}
+
+.linkPublico {
+    margin-right: auto;
+    color: #1d4ed8;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.selo {
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    background: #fffbeb;
+    color: #92400e;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.menuBtn {
+    display: none;
+}
+
+.conteudo {
+    width: min(100% - 3rem, 72rem);
+    margin: 0 auto;
+    padding: 1.75rem 0 4rem;
+}
+
+.aviso {
+    padding: 0.8rem 0.9rem;
+    border: 1px solid #fcd34d;
+    border-radius: 0.5rem;
+    background: #fffbeb;
+    color: #78350f;
+    font-size: 0.77rem;
+    line-height: 1.5;
+}
+
+.avisoPermissao {
+    margin-top: 0.65rem;
+    color: #475569;
+    font-size: 0.73rem;
+    line-height: 1.5;
+}
+
+.sobretitulo {
+    margin-top: 1.65rem;
+    color: #5b21b6;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.conteudo > h1 {
+    margin: 0.3rem 0 1.3rem;
+    color: #172554;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.conteudo > h1:focus {
+    outline: none;
+}
+
+.conteudo > h1:focus-visible {
+    outline: 3px solid rgba(29, 78, 216, 0.3);
+    outline-offset: 4px;
+}
+
+.menuBtn {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    background: #fff;
+    color: #172554;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
+    .lateral {
+        z-index: 5;
+        width: 16rem;
+        transform: translateX(-105%);
+        transition: transform 160ms ease;
+    }
+
+    .lateralAberta {
+        transform: translateX(0);
+        box-shadow: 0 8px 26px rgba(15, 23, 42, 0.16);
+    }
+
+    .corpo {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .topo {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding: 0.65rem 1rem;
+    }
+
+    .menuBtn {
+        display: block;
+    }
+
+    .linkPublico {
+        margin: 0;
+    }
+
+    .selo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .conteudo {
+        width: calc(100% - 2rem);
+    }
+}

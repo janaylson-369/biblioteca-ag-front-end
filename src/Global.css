@@ -1,0 +1,50 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif, Arial, Helvetica;
+}
+
+
+
+
+li{
+    list-style: none;
+    
+}
+
+a{
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html.alto-contraste {
+    filter: contrast(1.35);
+}
+
+html.texto-ampliado {
+    font-size: 115%;
+}
+
+.pular-conteudo {
+    position: fixed;
+    z-index: 30;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.7rem 1rem;
+    transform: translateY(-160%);
+    border-radius: 0.4rem;
+    background: #fff;
+    color: #111827;
+}
+
+.pular-conteudo:focus {
+    transform: translateY(0);
+}
+
+#conteudo-principal:focus {
+    outline: none;
+}
