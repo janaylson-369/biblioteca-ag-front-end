@@ -1,6 +1,5 @@
 import { useMemo } from "react"
 import { useSearchParams } from "react-router"
-import Nav from "../components/ComponentsHome/Nav/Nav"
 import AcervoFiltros from "../components/Acervo/AcervoFiltros"
 import ResultadoAcervo from "../components/Acervo/ResultadoAcervo"
 import { livros } from "../data/livros"
@@ -48,7 +47,6 @@ export default function Acervo() {
 
     return (
         <>
-            <Nav />
             <main className={styles.pagina}>
                 <section className={styles.introducao}>
                     <div className={styles.conteudoIntroducao}>

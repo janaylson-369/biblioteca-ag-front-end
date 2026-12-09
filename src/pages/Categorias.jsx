@@ -1,5 +1,4 @@
 import { useMemo } from "react"
-import Nav from "../components/ComponentsHome/Nav/Nav"
 import CategoriaCard from "../components/Categorias/CategoriaCard"
 import { categoriasCatalogo, livros } from "../data/livros"
 import styles from "./Categorias.module.css"
@@ -19,7 +18,6 @@ export default function Categorias() {
 
     return (
         <>
-            <Nav />
             <main className={styles.pagina}>
                 <section className={styles.introducao}>
                     <div className={styles.conteudoIntroducao}>

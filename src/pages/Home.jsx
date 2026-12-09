@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import Banner from "../components/ComponentsHome/BannerMain/Banner";
-import Nav from "../components/ComponentsHome/Nav/Nav";
 import NavMain from "../components/ComponentsHome/NavMain/Nav";
 import Content from "../components/ComponentsHome/ContentMain/Content";
 import { livros } from "../data/livros";
+import styles from "./Home.module.css";
 
 const normalizar = (texto) =>
     texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -28,7 +28,6 @@ export default function Home() {
     }
 
     return <>
-        <Nav />
         <Banner busca={busca} onBuscaChange={setBusca} onBuscar={irParaAcervo} />
         <NavMain
             categoriaAtiva={categoria}
@@ -37,5 +36,9 @@ export default function Home() {
             onApenasDisponiveis={setApenasDisponiveis}
         />
         <Content livros={livrosFiltrados} />
+        <section id="horarios" className={styles.horarios}>
+            <h2>Horários e localização</h2>
+            <p>Endereço, telefone, e-mail e horários de atendimento serão informados após confirmação pela administração da biblioteca.</p>
+        </section>
     </>
 }

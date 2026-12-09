@@ -1,0 +1,109 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.header h2 {
+    color: #172554;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+}
+
+.header p {
+    margin-top: 0.3rem;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.header button {
+    padding: 0.65rem 0.85rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #1d4ed8;
+    color: #fff;
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.header .secundario {
+    border: 1px solid #1d4ed8;
+    background: #fff;
+    color: #1d4ed8;
+}
+
+.situacoes {
+    margin-top: 1rem;
+    color: #475569;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.situacoes strong {
+    margin-right: 0.3rem;
+    color: #172554;
+}
+
+.controles {
+    display: grid;
+    max-width: 34rem;
+    gap: 0.75rem;
+    margin-top: 1.3rem;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.55rem;
+    background: #fff;
+}
+
+.controles h3 {
+    color: #172554;
+    font-size: 0.9rem;
+}
+
+.controles label {
+    display: grid;
+    gap: 0.35rem;
+    color: #334155;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+.controles label select {
+    min-height: 2.5rem;
+    padding: 0.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.4rem;
+    background: #f1f5f9;
+}
+
+.controles .ativo {
+    display: flex;
+    align-items: center;
+}
+
+.controles button {
+    justify-self: start;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #94a3b8;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

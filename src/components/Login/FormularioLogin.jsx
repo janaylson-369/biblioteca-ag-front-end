@@ -1,23 +1,13 @@
 import { useState } from "react"
-import { useNavigate } from "react-router"
-import { criarSessaoDemo } from "../../data/sessaoDemo"
 import styles from "./FormularioLogin.module.css"
 
 export default function FormularioLogin() {
-    const navigate = useNavigate()
-    const [erro, setErro] = useState("")
+    const [mensagem, setMensagem] = useState("")
 
     function enviarFormulario(event) {
         event.preventDefault()
-        const dados = new FormData(event.currentTarget)
-        const papel = dados.get("papel")
-
-        try {
-            criarSessaoDemo(papel)
-            navigate("/admin/dashboard", { replace: true })
-        } catch (error) {
-            setErro(error instanceof Error ? error.message : "Não foi possível iniciar a sessão de demonstração.")
-        }
+        event.currentTarget.reset()
+        setMensagem("A autenticação administrativa ainda não está conectada. Nenhuma credencial foi enviada ou armazenada.")
     }
 
     return (
@@ -28,7 +18,7 @@ export default function FormularioLogin() {
             </div>
 
             <div className={styles.avisoSeguranca} role="note">
-                Modo de demonstração para testes: qualquer usuário e senha preenchidos permitem continuar. A sessão existe somente nesta aba e não autentica uma conta real.
+                A autenticação administrativa depende do serviço institucional. Não informe credenciais reais enquanto essa integração não estiver disponível.
             </div>
 
             <form className={styles.formulario} onSubmit={enviarFormulario}>
@@ -54,23 +44,15 @@ export default function FormularioLogin() {
                     />
                 </label>
 
-                <label className={styles.campo}>
-                    <span>Perfil para demonstração</span>
-                    <select name="papel" defaultValue="ROLE_ADMIN">
-                        <option value="ROLE_ADMIN">ROLE_ADMIN</option>
-                        <option value="ROLE_OPERADOR">ROLE_OPERADOR</option>
-                    </select>
-                </label>
-
                 <button className={styles.botao} type="submit">
-                    Acessar
+                    Continuar
                 </button>
             </form>
 
-            {erro && <p className={styles.erro} role="alert">{erro}</p>}
+            {mensagem && <p className={styles.erro} role="status">{mensagem}</p>}
 
             <p className={styles.suporte}>
-                Este protótipo não valida contas ativas. Para acesso real ou problemas, procure a administração da biblioteca.
+                Para acesso ou problemas com a conta, procure a administração da biblioteca.
             </p>
         </section>
     )

@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router"
-import Nav from "../components/ComponentsHome/Nav/Nav"
 import { livros } from "../data/livros"
 import styles from "./DetalheObra.module.css"
 
@@ -9,7 +8,6 @@ export default function DetalheObra() {
 
     return (
         <>
-            <Nav />
             <main className={styles.pagina}>
                 {obra ? (
                     <article className={styles.detalhe}>

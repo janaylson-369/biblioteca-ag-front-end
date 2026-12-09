@@ -1,6 +1,6 @@
 .nav {
     width: 100%;
-    background-color: rgb(8, 8, 192);
+    background: #1e3a8a;
 }
 
 .container {
@@ -10,9 +10,24 @@
     padding: 0 1.25rem;
 }
 
-/* ---------- faixa superior ---------- */
+.skip a {
+    position: fixed;
+    z-index: 20;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.7rem 1rem;
+    transform: translateY(-160%);
+    border-radius: 0.4rem;
+    background: #fff;
+    color: #111827;
+}
+
+.skip a:focus {
+    transform: translateY(0);
+}
+
 .navTop {
-    background-color: rgb(0, 0, 102);
+    background: #0f1f4b;
     color: #e2e8f0;
 }
 
@@ -20,7 +35,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 2rem;
+    min-height: 2.25rem;
+    gap: 1rem;
 }
 
 .navTopTitle {
@@ -32,59 +48,45 @@
 .navTopAcoes {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.8rem;
 }
 
-.navTopLink {
+.acessibilidadeBtn {
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    font-size: 0.65rem;
-    color: #cbd5e1;
-    transition: color 0.2s;
-}
-
-.navTopLink:hover {
-    color: #fff;
-}
-
-.separador {
-    width: 1px;
-    height: 0.8rem;
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.iconeBtn {
-    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.3rem 0;
+    border: 0;
     background: none;
-    border: none;
-    color: #cbd5e1;
+    color: #e2e8f0;
+    font: inherit;
+    font-size: 0.68rem;
     cursor: pointer;
-    transition: color 0.2s;
 }
 
-.iconeBtn:hover {
+.acessibilidadeBtn:hover,
+.acessibilidadeBtn:focus-visible {
     color: #fff;
+    text-decoration: underline;
 }
 
-/* ---------- barra principal ---------- */
 .navBottom {
-    background-color: var(--azul);
+    background: var(--azul);
     color: #fff;
 }
 
 .navBottomInner {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: stretch;
-    gap: 2rem;
-    height: 5rem;
+    min-height: 5rem;
+    gap: 1.2rem;
 }
 
 .logoTitulo {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
     flex-shrink: 0;
 }
 
@@ -98,31 +100,36 @@
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+    padding-left: 0.9rem;
     border-left: 1px solid rgba(255, 255, 255, 0.3);
-    padding-left: 1rem;
 }
 
 .tituloH2 {
     color: #fff;
-    font-size: 1.15rem;
+    font-size: 1rem;
     font-weight: 700;
     line-height: 1.1;
     white-space: nowrap;
 }
 
 .tituloP {
-    font-size: 0.7rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
     color: #cbd5e1;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     white-space: nowrap;
 }
 
 .navLinks {
     display: flex;
-    align-items: stretch;
-    gap: 1.4rem;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
 }
 
 .navLink,
@@ -130,70 +137,156 @@
     position: relative;
     display: flex;
     align-items: center;
-    font-size: 0.72rem;
-    font-weight: 600;
+    min-height: 5rem;
     color: #fff;
+    font-size: 0.68rem;
+    font-weight: 600;
     white-space: nowrap;
     opacity: 0.92;
-    transition: opacity 0.2s;
 }
 
-.navLink:hover,
-.navLinkAtivo {
-    opacity: 1;
-}
-
-.navLink::after,
 .navLinkAtivo::after {
-    content: "";
     position: absolute;
-    left: 0;
     right: 0;
     bottom: 0;
+    left: 0;
     height: 3px;
-    background-color: var(--dourado);
-    transform: scaleX(0);
-    transition: transform 0.25s ease;
+    background: var(--dourado);
+    content: "";
 }
 
-.navLink:hover::after,
-.navLinkAtivo::after {
-    transform: scaleX(1);
+.buscaGlobal {
+    display: flex;
+    overflow: hidden;
+    height: 2.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 0.4rem;
+}
+
+.buscaGlobal input {
+    width: 8.5rem;
+    padding: 0 0.5rem;
+    border: 0;
+    outline: 0;
+    background: #fff;
+    color: #0f172a;
+    font: inherit;
+    font-size: 0.68rem;
+}
+
+.buscaGlobal button {
+    display: grid;
+    width: 2.2rem;
+    place-items: center;
+    border: 0;
+    background: #fff;
+    color: #1d4ed8;
+    cursor: pointer;
 }
 
 .buttonEntrar {
-    align-self: center;
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    background-color: transparent;
-    color: #fff;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 0.55rem 1rem;
-    border-radius: 0.5rem;
+    gap: 0.35rem;
+    padding: 0.5rem 0.65rem;
     border: 1px solid rgba(255, 255, 255, 0.45);
-    cursor: pointer;
+    border-radius: 0.45rem;
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 600;
     white-space: nowrap;
-    transition: background-color 0.2s, color 0.2s;
 }
 
 .buttonEntrar:hover {
-    background-color: #fff;
+    background: #fff;
     color: var(--azul);
 }
 
+.vlibras {
+    display: none;
+}
+
+.menuBtn {
+    display: none;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 @media (max-width: 1100px) {
-    .navLinks > a {
+    .menuBtn {
+        display: block;
+        margin-left: auto;
+        padding: 0.55rem 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #fff;
+        font: inherit;
+        font-size: 0.8rem;
+    }
+
+    .navBottomInner {
+        position: relative;
+        flex-wrap: wrap;
+        padding-top: 0.7rem;
+        padding-bottom: 0.7rem;
+    }
+
+    .navLinks {
         display: none;
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+    }
+
+    .navLinksAberto {
+        display: flex;
+    }
+
+    .links {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .navLink,
+    .navLinkAtivo {
+        min-height: 2.5rem;
+    }
+
+    .navLinkAtivo::after {
+        display: none;
+    }
+
+    .buscaGlobal input {
+        width: 100%;
+    }
+
+    .vlibras {
+        display: inline-block;
+        padding: 0.3rem;
+        border: 1px dashed #cbd5e1;
+        font-size: 0.68rem;
     }
 }
 
-@media (max-width: 640px) {
-    .navTopAcoes > a,
-    .separador {
-        display: none;
+@media (max-width: 520px) {
+    .navTopInner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
     }
+
     .tituloDiv {
         display: none;
     }
