@@ -15,8 +15,8 @@ export default function Home() {
     const [apenasDisponiveis, setApenasDisponiveis] = useState(false);
 
     useEffect(() => {
-        buscarLivros()
-            .then(setLivros)
+        buscarLivros({ page: 0, size: 12 })
+            .then((dados) => setLivros(dados.livros))
             .catch((erro) => console.error("Erro ao carregar livros na Home:", erro));
     }, []);
 

@@ -21,12 +21,12 @@ export async function apiFetch(path, options = {}) {
     return response;
 }
 
-export async function buscarLivros() {
-    const response = await apiFetch("/livros?size=500");
+export async function buscarLivros({ page = 0, size = 24 } = {}) {
+    const response = await apiFetch(`/livros?page=${page}&size=${size}`);
     const dados = await response.json();
     const lista = Array.isArray(dados) ? dados : (dados.content ?? []);
 
-    return lista.map((livro, index) => ({
+    const livros = lista.map((livro, index) => ({
         id: livro.id,
         titulo: livro.titulo ?? "",
         autor: livro.autor ?? "Autor não informado",
@@ -36,4 +36,18 @@ export async function buscarLivros() {
         capa: livro.capa || null,
         ativo: true,
     }));
+
+    return {
+        livros,
+        paginaAtual: dados.page?.number ?? page,
+        totalPaginas: dados.page?.totalPages ?? 1,
+        totalElementos: dados.page?.totalElements ?? livros.length,
+    };
+}
+
+export async function buscarCategorias() {
+    const response = await apiFetch("/categorias");
+    const dados = await response.json();
+    const lista = Array.isArray(dados) ? dados : (dados.content ?? []);
+    return lista.map((cat) => (typeof cat === "string" ? cat : cat.nome)).filter(Boolean);
 }
